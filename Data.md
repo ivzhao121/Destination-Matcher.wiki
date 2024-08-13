@@ -1,4 +1,4 @@
-### Flight Dataset
+## Flight Dataset
 
 Description: A database of flights between different cities <br>
 Link:https://openflights.org/data.html <br>
@@ -14,7 +14,7 @@ Standard Deviation Routes (as source): 53.52 <br>
 Mean Routes (as destination): 19.80 <br>
 Standard Deviation Routes (as destination): 53.36 <br>
 
-### Hotel Dataset
+## Hotel Dataset
 
 Description: This dataset contains hotel data in different countries and cities. Some useful attributes such as rating, review count, and price per night are also included. <br>
 Link: https://www.kaggle.com/datasets/amineelyazidi/trip-advisor-hotels-data <br>
@@ -29,7 +29,7 @@ Standard Deviation Rating: 0.52 <br>
 Mean Review Count: 373.56 <br>
 Standard Deviation Review Count: 742.80 <br>
 
-### Temperature Dataset
+## Temperature Dataset
 
 Description: Dataset of daily average temperature values from 1995-2020 <br>
 Link: https:https://www.kaggle.com/datasets/sudalairajkumar/daily-temperature-of-major-cities <br>
