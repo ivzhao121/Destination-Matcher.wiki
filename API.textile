@@ -1,0 +1,218 @@
+/map  
+GET
+Description: Gets the details for the map, including the routes on the map and the temperatures of cities. Can get the map for just a continent or country.
+Parameters: country: the specified country for the map (optional), continent: the specified continent for the map (optional)
+Response: [
+{
+iata: string
+description: name of the airport of the source city
+d_iata: string
+description: name of the airport of the destination city
+country: string
+description: name of the source country
+d_country: string
+description: name of the destination country
+city: string,
+description: name of the source city
+d_city: string
+description: name of the destination city
+source_lat: double,
+description: latitude of the source city
+source_lon: double,
+description: longitude of the source city
+dest_lat: double,
+description: latitude of the destination city
+dest_lon: double,
+description: longitude of the destination city
+average_temp: double,
+description: average temperature (in the current month) of the source city
+},
+]
+
+/countries
+GET
+Description: Gets the countries used for the map. Can specify the continent for countries.
+Parameters: continent: the specified continent for the countries (optional)
+Response: [{
+countries: string
+description: The name of the country
+}]
+/continents
+GET
+Description: Gets the countries used for the map
+Response: [{
+countries: string
+description: The name of the country
+}]
+
+
+/survey
+GET
+Description: Get the survey questions to be rendered to the user
+Response: [{
+Questions: String  
+}]
+
+/survey/results
+GET
+Description: Returns the cities that the webpage matches to the users as well as hotel + flight information 
+Request Paramaters: 
+Request Path Parameters: 
+None 
+Request Query Parameters:
+currCountryLocation: A string that stores the user’s current country location
+currCityLocation: A string that stores the user’s current city location 
+startDate:  A date object that stores the intended day of travel for the user 
+returnDate: A date object that stores the intended day of return from the travel for the user 
+minDesiredWeather: A decimal that stores the minimum temp that the user wants for a location  
+maxDesiredWeather: A decimal that stores the maximum temp that the user wants for a location  
+minHotelBudget: A decimal that stores the minimum hotel budget price per night that the user wants for a location  
+maxHotelBudget: A decimal that stores the desired maximum hotel budget price per night that the user wants for a location  
+DistanceFromLocation: An int that indicates whether user wants to stay in the same continent or outside the continent or no preference 
+numStopsFlights: An int that stores the number of stops preferred by the user 
+NumDesiredLocations: An int that dictates how many cities the user wants to matched to
+	Response: [{
+City: String 
+Description: The name of the city that the user has been matched to 
+Airline: String
+Description: The name of the Airline that the user will take to travel to the city 
+Source Airport: String
+Description: The name of the Airport that the user will use to travel to the matched city 
+Destination Airport: String
+Description: The name of the Airport that the user will arrive at in the destination city 
+Weather: Decimal  
+Description: The avg weather of the city during the time of travel 
+Hotel Name: string
+Description: The name of the hotel that the user has been matched to 
+Total Price: Decimal 
+Description: The total hotel price for the num of days of travel 
+Amenities: List 
+Rating: double, Free_wifi: boolean, Pool: boolean, Spa:boolean, Beach: boolean, Restaurant: boolean, Fitness_center: boolean, Bar_lounge: boolean, Room_service: boolean
+}]
+
+/flights/direct
+GET
+Description: Returns the direct flights from a source city to a destination city. Can filter for airlines. 
+Request Parameters: None
+Parameters: 
+Request Path Parameters: 
+None
+Request Query Parameters:
+Airline: string that describes the desired airline 
+Source: string that names the source city 
+Destination: string that names the destination city 
+	Response: [{
+Airline: String
+Description: The name of the Airline
+Source: String
+Description: The name of the source city 
+Destination: String
+Description: The name of the destination city
+}]
+
+/flights/country
+GET
+Description: Returns the direct flights from a source city to a country. Can filter for airlines. 
+Parameters: 
+Request Path Parameters: 
+None
+Request Query Parameters:
+Airline: string that describes the desired airline 
+Source: string that names the source city 
+Destination: string that names the desired country 
+	Response: [{
+Airline: String
+Description: The name of the Airline
+Source: String
+Description: The name of the source city 
+Destination: String
+Description: The name of the destination city
+Country: String 
+Description: The name of the destination country
+}]
+
+/flights/multiStop
+GET
+Description: Returns the flights from a source to a destination city with 0-2 layovers. Can filter for airlines. 
+Parameters: 
+Request Path Parameters: 
+None
+Request Query Parameters:
+Airline: string that describes the desired airline 
+Source: string that names the source city 
+Destination: string that names the desired country 
+Num_Layovers: integer of the number of desired layovers
+	Response: [{
+Airline: String
+Description: The name of the Airline
+Source: String
+Description: The name of the source city 
+Destination: String
+Description: The name of the destination city
+Num_Layover: Integer 
+Description: The number of layovers in the trip 
+}]
+
+/hotels/:city
+GET
+Description: Returns  all the hotels available in that city in pages ordered by the rating
+Response: [
+{
+hotel_id: integer,
+description: hotel id
+name: string,
+description: hotel name
+city: String,
+Country: String
+Price: String
+description: nightly price
+rating: double,
+Free_wifi: boolean
+Pool: boolean
+Spa:boolean
+Beach: boolean
+Restaurant: boolean
+Fitness_center: boolean
+Bar_lounge: boolean
+Room_service: boolean
+},
+]
+
+/hotels/:city/filter
+GET
+Description: Returns  all the hotels available in that city with added user filters ordered by the rating
+Response: [
+{
+hotel_id: integer,
+description: hotel id
+name: string,
+description: hotel name
+city: String,
+Country: String
+Price: String
+description: nightly price
+rating: double,
+Free_wifi: boolean
+Pool: boolean
+Spa:boolean
+Beach: boolean
+Restaurant: boolean
+Fitness_center: boolean
+Bar_lounge: boolean
+Room_service: boolean
+},
+
+]
+/hotels/:country/: city 
+GET
+Description: Returns the other cities in the country of the city the user is currently looking at and their average rating.
+Response: [
+{
+city: string,
+description: name of the city
+average_rating: double,
+},
+]
+
+
+
