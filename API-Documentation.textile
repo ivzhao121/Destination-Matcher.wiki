@@ -1,4 +1,4 @@
-# /map 
+/map 
 GET
 Description: Gets the details for the map, including the routes on the map and the temperatures of cities. Can get the map for just a continent or country.
 Parameters: country: the specified country for the map (optional), continent: the specified continent for the map (optional)
@@ -29,7 +29,7 @@ description: average temperature (in the current month) of the source city
 },
 ]
 
-# /countries
+/countries
 GET
 Description: Gets the countries used for the map. Can specify the continent for countries.
 Parameters: continent: the specified continent for the countries (optional)
@@ -45,8 +45,7 @@ countries: string
 description: The name of the country
 }]
 
-
-# /survey
+/survey
 GET
 Description: Get the survey questions to be rendered to the user
 Response: [{
